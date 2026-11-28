@@ -17,9 +17,34 @@
         <div class="page1" id="Home">
         
             <div class="cursor">
-                <h5>codeart</h5>
+                <h5>explore</h5>
             </div>
-             <img src="./work-bg.png"> 
+            <!-- Hidden SVG Filter for the Liquid/Slimy Effect -->
+<svg style="display: none;">
+  <defs>
+    <filter id="slimy-liquid">
+      <!-- Generates the organic wave pattern -->
+      <feTurbulence 
+        id="turbulence" 
+        type="fractalNoise" 
+        baseFrequency="0.008 0.001" 
+        numOctaves="0.5" 
+        result="noise" 
+      />
+      <!-- Warps your black shapes image using the noise -->
+      <feDisplacementMap 
+        in="SourceGraphic" 
+        in2="noise" 
+        scale="20" 
+        xChannelSelector="L" 
+        yChannelSelector="R" 
+      />
+    </filter>
+  </defs>
+</svg>
+<!-- Inside .page1 -->
+<img src="./public/image/kamran-abdullayev-HYyrel-EKKo-unsplash.jpg" class="hero-bg-shapes" alt="">
+            <!-- <img src="./work-bg.png"> --> 
             <div class="page1-content">
                 <nav>
                     <h3>Sumaiya Parvej<br>code+art</h3>
@@ -104,6 +129,89 @@
                      <!-- <img src="./myicon.png"> -->
                 </div> 
                 </div>
+        </div>
+        <div class="page3" id="work">
+ 
+            <!-- ambient blobs (same style as page2 / page4 circles) -->
+            <div class="page3-blob1"></div>
+            <div class="page3-blob2"></div>
+           
+            <!-- top strip 
+            <div class="page3-top-strip">
+              <div class="page3-roles">
+                <span class="role-pill">UI/UX Designer 💻</span>
+                <span class="role-pill">Front-end Developer 👩🏻‍💻</span>
+              </div>
+              <span class="section-badge">Selected Works</span>
+            </div> -->
+           
+            <!-- big heading -->
+            <h2 class="page3-heading">
+              My
+              <span class="accent-text">Work &</span><br>
+              <span class="heading-dim">projects.</span>
+            </h2>
+           
+            <div class="projects-divider"></div>
+           
+            <!-- PROJECT 01 -->
+            <a class="project-row"
+               href="https://www.figma.com/proto/R57dTB53dl0iMFSA1Yzr4I/Case-Studies?page-id=0%3A1&node-id=1-4346&node-type=frame&viewport=864%2C213%2C0.03&t=TXJIcWdhLQuJJABb-1&scaling=contain&content-scaling=fixed"
+               target="_blank"
+               data-img="./public/MacBook Air (2022).png">
+              <span class="proj-num">01</span>
+              <div class="proj-info">
+                <span class="proj-name">Jobskart</span>
+                <span class="proj-sub">Recruitment Platform · UI/UX Case Study</span>
+                <span class="proj-meta">Aug 2024 – Apr 2025 · UI/UX Designer</span>
+              </div>
+              <span class="proj-tag">View Case Study</span>
+              <div class="proj-arrow">↗</div>
+            </a>
+           
+            <!-- PROJECT 02 — V-MARKET -->
+            <a class="project-row"
+               href="https://www.behance.net/gallery/259143269/V-Market-B2B-SaaS-Platform-Product-Design-Case-Study"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-img="./public/image/Vmarket cover.png">
+
+              <span class="proj-num">02</span>
+
+              <div class="proj-info">
+                <span class="proj-name">V-Market</span>
+                <span class="proj-sub">B2B SaaS · Product Design Case Study</span>
+                <span class="proj-meta">2026 · Independent Project</span>
+              </div>
+
+              <span class="proj-tag">View Case Study</span>
+              <div class="proj-arrow">↗</div>
+           </a>
+            <!-- PROJECT 03 — SELECTED REDESIGNS -->
+            <a class="project-row"
+               href="https://www.behance.net/sumaiyaparvejj"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-img="./public/redesign.png">
+
+              <span class="proj-num">03</span>
+
+              <div class="proj-info">
+                <span class="proj-name">Selected Redesigns</span>
+                <span class="proj-sub">UI Exploration · Visual & Interaction Design</span>
+                <span class="proj-meta">2024 – 2026 · Independent Projects</span>
+              </div>
+
+              <span class="proj-tag">Explore Designs</span>
+              <div class="proj-arrow">↗</div>
+            </a>
+           
+            <!-- view all -->
+            <div class="page3-footer">
+              <a class="view-all-btn" href="https://www.behance.net/sumaiyaparvejj" target="_blank">
+                View All on Behance <span class="arr">↗</span>
+              </a>
+            </div>
         </div>
         <section class="creative-section" id="skills">
  
@@ -267,7 +375,7 @@
                 <span class="cs-card-icon">⚡</span>
                 <span class="cs-card-number">02</span>
               </div>
-              <h3 class="cs-card-title">Frontend Dev</h3>
+              <h3 class="cs-card-title">Design to Code</h3>
               <p class="cs-card-desc">Clean code, smooth interactions &amp; pixel-perfect builds from design to deployment.</p>
                  <div class="cs-card-tools">
                    <span class="cs-tool">HTML</span>
@@ -301,7 +409,7 @@
                 <span class="cs-card-icon">🎬</span>
                 <span class="cs-card-number">03</span>
               </div>
-              <h3 class="cs-card-title">Motion &amp; Video</h3>
+              <h3 class="cs-card-title">Creative Exploration </h3>
               <p class="cs-card-desc">Keyframes, cinematic edits &amp; stories told through motion. Emotion through animation.</p>
               <div class="cs-card-tools">
                 <span class="cs-tool">Canva</span>
@@ -344,79 +452,6 @@
           </div> -->
          
         </section>
-        <div class="page3" id="work">
- 
-            <!-- ambient blobs (same style as page2 / page4 circles) -->
-            <div class="page3-blob1"></div>
-            <div class="page3-blob2"></div>
-           
-            <!-- top strip 
-            <div class="page3-top-strip">
-              <div class="page3-roles">
-                <span class="role-pill">UI/UX Designer 💻</span>
-                <span class="role-pill">Front-end Developer 👩🏻‍💻</span>
-              </div>
-              <span class="section-badge">Selected Works</span>
-            </div> -->
-           
-            <!-- big heading -->
-            <h2 class="page3-heading">
-              My<br>
-              <span class="accent-text">creative</span><br>
-              <span class="heading-dim">projects.</span>
-            </h2>
-           
-            <div class="projects-divider"></div>
-           
-            <!-- PROJECT 01 -->
-            <a class="project-row"
-               href="https://www.figma.com/proto/R57dTB53dl0iMFSA1Yzr4I/Case-Studies?page-id=0%3A1&node-id=1-4346&node-type=frame&viewport=864%2C213%2C0.03&t=TXJIcWdhLQuJJABb-1&scaling=contain&content-scaling=fixed"
-               target="_blank"
-               data-img="./public/MacBook Air (2022).png">
-              <span class="proj-num">01</span>
-              <div class="proj-info">
-                <span class="proj-name">Jobskart</span>
-                <span class="proj-sub">Case Study — UI/UX Design</span>
-              </div>
-              <span class="proj-tag">Figma · Case Study</span>
-              <div class="proj-arrow">↗</div>
-            </a>
-           
-            <!-- PROJECT 02 -->
-            <a class="project-row"
-               href="https://www.figma.com/design/TwttZbUEjm6wa0dlz6kCZ9/Sumaiya-assignment?node-id=17-338&t=eHUAqd6S9VY2O4lh-1"
-               target="_blank"
-               data-img="./public/iPhone 15 Pro.png">
-              <span class="proj-num">02</span>
-              <div class="proj-info">
-                <span class="proj-name">Kairi Store</span>
-                <span class="proj-sub">Mobile App — Interaction Design</span>
-              </div>
-              <span class="proj-tag">Figma · Prototype</span>
-              <div class="proj-arrow">↗</div>
-            </a>
-           
-            <!-- PROJECT 03 -->
-            <a class="project-row"
-               href="https://www.figma.com/design/TonkkkzEw93cTqMZ28aupX/mywork?node-id=148-15792&t=VlwcevQesHkCqDp2-1"
-               target="_blank"
-               data-img="./public/redesign.png">
-              <span class="proj-num">03</span>
-              <div class="proj-info">
-                <span class="proj-name">Mimo Redesign</span>
-                <span class="proj-sub">Practice Design — Visual Redesign</span>
-              </div>
-              <span class="proj-tag">Figma · Redesign website</span>
-              <div class="proj-arrow">↗</div>
-            </a>
-           
-            <!-- view all -->
-            <div class="page3-footer">
-              <a class="view-all-btn" href="https://www.behance.net/sumaiyaparvejj" target="_blank">
-                View all on Behance <span class="arr">↗</span>
-              </a>
-            </div>
-        </div>
         <!-- <div class="page4">
             <div class="img">
                 <div class="circle">
@@ -502,5 +537,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha512-onMTRKJBKz8M1TnqqDuGBlowlH0ohFzMXYRNebz+yOcc5TQr/zAKsthzhuv0hiyUKEiQEQXEynnXCvNTOk50dg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="script.js"></script>
     <script src="nav-menu-script.js"></script>
+    <script>
+      const turbulence = document.getElementById('turbulence');
+      let frame = 0;
+    
+      function animateLiquid() {
+        frame += 0.004; // Adjust speed (0.003 = slower/thicker, 0.01 = faster)
+        const freqX = 0.008 + Math.sin(frame) * 0.003;
+        const freqY = 0.012 + Math.cos(frame) * 0.003;
+    
+        if (turbulence) {
+          turbulence.setAttribute('baseFrequency', `${freqX} ${freqY}`);
+        }
+        requestAnimationFrame(animateLiquid);
+      }
+    
+      animateLiquid();
+    </script>
 </body>
 </html>
