@@ -1616,3 +1616,376 @@ html {
         border-radius: 50%;
     }
 }
+/* =========================================================
+   NEW ABOUT SECTION (Dec 2026) — cream + orange glow
+   ========================================================= */
+:root {
+  --cream: #FAEBD7;          /* same as the cursor (antiquewhite) */
+  --ink: #111111;
+  --accent-text: #C44A00;    /* deeper orange, readable on cream */
+}
+
+/* the dark-to-cream blend is painted inside .page2 itself (no separate strips = no seams).
+   #000000 matches the hero, rgb(17,17,17) matches the Work section. */
+
+.page2 {
+  height: auto;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 260px 120px 300px;
+  background: linear-gradient(180deg, #000000 0px, #2b2722 50px, #9a9187 120px, #e3d5c2 190px, var(--cream) 240px, var(--cream) calc(100% - 280px), #e3d5c2 calc(100% - 220px), #9a9187 calc(100% - 140px), #3a3530 calc(100% - 60px), rgb(17, 17, 17) 100%);
+  color: var(--ink);
+}
+.about-glow {
+  position: absolute;
+  right: -160px;
+  bottom: 300px;
+  width: 540px;
+  height: 460px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 45%, #F9521E 0%, #FB8A5C 22%, #FCB27E 40%, #FDD3A8 56%, rgba(253, 211, 168, 0) 72%);
+  filter: blur(50px);
+  opacity: 0.9;
+  pointer-events: none;
+}
+.about-grain {
+  position: absolute;
+  inset: 0;
+  /* grain only on the cream part, so it doesn't darken the blends into a line */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 260px, #000 calc(100% - 300px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 260px, #000 calc(100% - 300px), transparent 100%);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.page2 .accent { color: var(--accent-text); }
+/* the Work section's top blob was clipped at its top edge, which showed as a line */
+.page3-blob1 { top: 60px; }
+
+.about-mobile-bar { display: none; }
+
+.about-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.19);
+}
+.about-label {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.62);
+}
+.about-brand { font-family: garnett head; font-size: 18px; }
+
+.about-grid {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 96px;
+  margin-top: 40px;
+}
+
+/* stickers */
+.about-stickers { position: relative; width: 380px; height: 520px; flex-shrink: 0; }
+.sticker-photo {
+  position: absolute;
+  left: 20px;
+  top: 30px;
+  width: 320px;
+  height: 400px;
+  border: 10px solid #ffffff;
+  border-radius: 32px;
+  /* put your cut-out photo at this path */
+  background: #EAD7BD url("./public/image/sumaiya-sticker.png") center / cover no-repeat;
+  transform: rotate(-4deg);
+  box-shadow: 0 24px 50px rgba(17, 17, 17, 0.18);
+}
+.sticker-hi {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D35400, #ff7700);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: garnett head;
+  font-size: 18px;
+  line-height: 1.15;
+  transform: rotate(10deg);
+  box-shadow: 0 12px 30px rgba(17, 17, 17, 0.2);
+}
+.sticker-pill {
+  position: absolute;
+  left: 0;
+  bottom: 30px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 16px;
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 24px rgba(17, 17, 17, 0.2);
+}
+
+/* copy */
+.about-copy { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.about-intro { font-size: 22px; line-height: 1.45; max-width: 720px; color: rgba(17, 17, 17, 0.86); }
+.about-statement {
+  font-family: garnett head;
+  font-weight: 500;
+  font-size: clamp(44px, 5.8vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.about-statement .grad {
+  font-family: garnett head;
+  background: linear-gradient(135deg, #B83E00, #D35400, #E05E00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.about-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; max-width: 760px; }
+.trio-item { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid rgba(17, 17, 17, 0.3); }
+.trio-alpha { border-top-color: var(--accent-text); }
+.trio-key { font-family: garnett head; font-size: 28px; }
+.trio-val { font-size: 16px; color: rgba(17, 17, 17, 0.7); }
+.about-together { font-family: garnett head; font-size: 30px; }
+
+/* tablet */
+@media (max-width: 1024px) {
+  .page2 { padding: 240px 48px 280px; }
+  .about-grid { flex-direction: column; align-items: flex-start; gap: 40px; }
+}
+
+/* phone */
+@media (max-width: 768px) {
+  .page2 { min-height: 0; padding: 160px 24px 200px; background: linear-gradient(180deg, #000000 0px, #9a9187 70px, var(--cream) 140px, var(--cream) calc(100% - 180px), #9a9187 calc(100% - 90px), #3a3530 calc(100% - 35px), rgb(17, 17, 17) 100%); }
+  .about-glow { right: -140px; top: 220px; bottom: auto; width: 300px; height: 300px; filter: blur(38px); }
+  .about-grid { margin-top: 24px; gap: 28px; }
+  .about-stickers { width: 100%; max-width: 340px; height: 340px; }
+  .sticker-photo { left: 28px; top: 24px; width: 230px; height: 290px; border-width: 8px; border-radius: 26px; }
+  .sticker-hi { width: 100px; height: 100px; font-size: 15px; right: 18px; }
+  .sticker-pill { left: auto; right: 20px; bottom: 18px; padding: 10px 16px; font-size: 14px; }
+  .about-copy { gap: 28px; }
+  .about-intro { font-size: 19px; line-height: 1.5; }
+  .about-trio { grid-template-columns: 1fr; gap: 0; }
+  .trio-item { flex-direction: row; align-items: baseline; gap: 16px; padding: 14px 0; }
+  .trio-item:last-child { border-bottom: 1px solid rgba(17, 17, 17, 0.3); }
+  .trio-key { font-size: 22px; width: 64px; flex-shrink: 0; }
+  .about-together { font-size: 24px; }
+}
+
+/* small phones: the hero (.page1) is hidden here, so show name + resume in About */
+@media screen and (max-width: 390px) {
+  /* no hero above on small phones, so start in cream */
+  .page2 { padding-top: 24px; background: linear-gradient(180deg, var(--cream) 0px, var(--cream) calc(100% - 180px), #9a9187 calc(100% - 90px), #3a3530 calc(100% - 35px), rgb(17, 17, 17) 100%); }
+  .about-mobile-bar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .about-mobile-name { font-size: 15px; line-height: 1.25; }
+  .about-mobile-resume {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(17, 17, 17, 0.25);
+    background: rgba(255, 255, 255, 0.5);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 15px;
+  }
+}
+
+/* =========================================================
+   DARK SITE UPDATE (Dec 2026)
+   About turns dark; only Get in touch stays special.
+   These rules override the cream About block above.
+   ========================================================= */
+.page2 {
+  padding: 120px 120px 140px;
+  background: linear-gradient(180deg, #000000 0px, rgb(17, 17, 17) 220px);
+  color: #f2f2f2;
+}
+.about-grain { display: none; }
+.about-glow { opacity: 0.35; }
+.page2 .accent { color: #ff7700; }
+.about-top { border-bottom-color: rgba(243, 249, 249, 0.19); }
+.about-label { color: rgba(243, 249, 249, 0.62); }
+.about-intro { color: rgba(243, 249, 249, 0.7); }
+.about-statement { letter-spacing: -0.02em; line-height: 0.92; }
+.sticker-photo { border-color: #f3f9f9; background-color: #2a2a2a; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); }
+.sticker-pill { background: var(--cream); color: #111111; }
+.trio-item { border-top-color: rgba(243, 249, 249, 0.3); }
+.trio-alpha { border-top-color: #ff7700; }
+.trio-val { color: rgba(243, 249, 249, 0.7); }
+.about-mobile-resume { border-color: rgba(243, 249, 249, 0.3); background: transparent; color: #f3f9f9; }
+
+/* Work: bigger names, clearer one-line descriptions */
+.proj-name { font-size: clamp(28px, 4.2vw, 52px); }
+.proj-sub { font-size: 15px; letter-spacing: 0; color: rgba(243, 249, 249, 0.72); }
+.proj-meta { font-size: 13px; }
+.proj-thumb { display: none; }                 /* desktop uses the hover image */
+
+@media (max-width: 1024px) {
+  .page2 { padding: 100px 48px 120px; }
+}
+@media (max-width: 768px) {
+  .page2 { padding: 56px 24px 64px; background: linear-gradient(180deg, #000000 0px, rgb(17, 17, 17) 120px); }
+  /* phones have no hover, so show a small thumbnail on every project */
+  .project-row { grid-template-columns: 72px 1fr auto; gap: 14px; align-items: center; }
+  .proj-num { display: none; }
+  .proj-thumb {
+    display: block;
+    width: 72px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .proj-thumb--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a2a2a;
+    color: rgba(243, 249, 249, 0.6);
+    font-size: 12px;
+  }
+  .proj-sub { font-size: 14px; }
+}
+@media screen and (max-width: 390px) {
+  .page2 { padding-top: 24px; background: rgb(17, 17, 17); }
+  .project-row { grid-template-columns: 64px 1fr auto; gap: 12px; }
+  .proj-thumb { width: 64px; height: 48px; }
+  .proj-name { font-size: 22px; }
+}
+
+/* hero wordmark: a few shades softer than pure white so it isn't glaring */
+.page1-content h1,
+.page1-content h1 span { color: #d4d9d9; }
+
+/* "UI/UX Designer" under the name: a lighter, softer shade than the name */
+.name-role { color: rgba(243, 249, 249, 0.55); font-family: inherit; }
+
+/* About photo: a straight, borderless rectangle, like a real photograph */
+.sticker-photo {
+  border: none;
+  border-radius: 4px;
+  transform: none;
+}
+@media (max-width: 768px) {
+  .sticker-photo { border: none; border-radius: 4px; }
+}
+
+/* Desktop: the photo runs exactly from the top of the intro line
+   to the bottom of "Together, it's code⍺rt." */
+@media (min-width: 1025px) {
+  .about-grid { align-items: stretch; }
+  .about-stickers { width: 360px; height: auto; }
+  .sticker-photo { left: 0; top: 0; width: 100%; height: 100%; }
+  .sticker-hi { right: -40px; top: -36px; }
+  .sticker-pill { left: -24px; bottom: 24px; }
+}
+
+/* smaller "hi, I'm Sumaiya!" sticker */
+.sticker-hi { width: 92px; height: 92px; font-size: 14px; }
+@media (min-width: 1025px) {
+  .sticker-hi { right: -28px; top: -26px; }
+}
+@media (max-width: 768px) {
+  .sticker-hi { width: 76px; height: 76px; font-size: 12px; }
+}
+
+/* no orange glow in About on phones */
+@media (max-width: 768px) {
+  .about-glow { display: none; }
+}
+
+/* phones: drop the "02 — About" row so About starts right after the top bar */
+@media (max-width: 768px) {
+  .about-top { display: none; }
+  .about-grid { margin-top: 0; }
+}
+
+/* phones: "designer" pill on the photo's bottom-left (hi circle stays top-right) */
+@media (max-width: 768px) {
+  .sticker-pill { left: 8px; right: auto; bottom: 18px; }
+}
+
+/* small phones: top bar = code⍺rt pill on the left, Resume on the right
+   (name is already in the sticker + intro, so it isn't repeated here) */
+.about-mobile-brand { display: none; }
+@media screen and (max-width: 390px) {
+  .about-mobile-name { display: none; }
+  .about-mobile-bar { gap: 8px; }
+  .about-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 249, 249, 0.3);
+    background: transparent;
+    font-family: garnett head;
+    font-size: 14px;
+    color: #f3f9f9;
+  }
+  .about-mobile-brand span { font-family: garnett head; }
+  .about-mobile-resume { padding: 0 14px; font-size: 14px; }
+}
+
+/* small phones: orange glow bleeding in from the top-left, behind the code⍺rt pill */
+@media screen and (max-width: 390px) {
+  .page2::before {
+    content: "";
+    position: absolute;
+    left: -150px;
+    top: -150px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 60%, #ff6b33 5%, #cf7f52 20%, rgba(255, 139, 72, 0.35) 55%, rgba(255, 139, 72, 0) 72%);
+    filter: blur(36px);
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+/* small phones: grainy texture over the top-left glow (Sundown-style), so it isn't a flat orange */
+@media screen and (max-width: 390px) {
+  .page2::after {
+    content: "";
+    position: absolute;
+    left: -60px;
+    top: -60px;
+    width: 300px;
+    height: 300px;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 160px 160px;
+    mix-blend-mode: overlay;
+    opacity: 0.55;
+    -webkit-mask-image: radial-gradient(circle at 25% 25%, #000 0%, #000 35%, transparent 70%);
+    mask-image: radial-gradient(circle at 25% 25%, #000 0%, #000 35%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+/* About photo */
+.sticker-photo {
+  background-image: url("./public/image/sumaiya-photo.jpeg");
+  background-size: 170%;
+  background-position: 50% 38%;
+  background-repeat: no-repeat;
+}

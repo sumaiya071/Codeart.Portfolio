@@ -47,7 +47,7 @@
             <!-- <img src="./work-bg.png"> --> 
             <div class="page1-content">
                 <nav>
-                    <h3>Sumaiya Parvej<br>code+art</h3>
+                    <h3>Sumaiya Parvej<br><span class="name-role">UI/UX Designer</span></h3>
                
                         <div class="menu-wrap">
                             <!-- trigger pill -->
@@ -109,26 +109,39 @@
             </div>
         </div>
         <div class="page2" id="about">
-            <div class="img">
-                <div class="circle">
+            <div class="about-glow" aria-hidden="true"></div>
+            <svg class="about-grain" aria-hidden="true" width="100%" height="100%"><filter id="aboutGrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#aboutGrain)"/></svg>
+
+            <!-- Mobile only: the hero is hidden on phones, so name + resume live here -->
+            <div class="about-mobile-bar">
+                <p class="about-mobile-name">Sumaiya Parvej<br><span class="name-role">UI/UX Designer</span></p>
+                <span class="about-mobile-brand">code<span class="accent">⍺</span>rt</span>
+                <a class="about-mobile-resume" href="./public/docs/UI UX designer_Sumaiya_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+            </div>
+
+            <div class="about-top">
+                <span class="about-label">02 — About</span>
+                <span class="about-brand">code<span class="accent">⍺</span>rt</span>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-stickers">
+                    <div class="sticker-photo" role="img" aria-label="Photo of Sumaiya Parvej"></div>
+                    <div class="sticker-hi">hi, I'm<br>Sumaiya!</div>
+                    <div class="sticker-pill">designer ✦</div>
                 </div>
-                <div class="circle" id="right">
+
+                <div class="about-copy">
+                    <p class="about-intro">I'm Sumaiya, a UI/UX designer. Every idea I work on starts as a question. I research it, shape it into flows and screens, and see it through to the final product.</p>
+                    <h2 class="about-statement">From <span class="accent">⍺</span> to the<br>final screen.</h2>
+                    <div class="about-trio">
+                        <div class="trio-item"><span class="trio-key">CODE</span><span class="trio-val">is the logic.</span></div>
+                        <div class="trio-item trio-alpha"><span class="trio-key accent">⍺</span><span class="trio-val">is where every idea begins.</span></div>
+                        <div class="trio-item"><span class="trio-key accent">ART</span><span class="trio-val">is the expression.</span></div>
+                    </div>
+                    <p class="about-together">Together, it's code<span class="accent">⍺</span>rt.</p>
                 </div>
-                <div class="circle" id="bottom">
-                </div>
-                <div class="circle" id="bottom-down">
-                </div>   
-              </div>
-            <div class="about">
-                <div class="name">
-                    <h2>Sumaiya <br>Parvej | code⍺rt</h2>
-                </div>
-                <div class="about-me">
-                    <h3>Hi, I'm Sumaiya, a UI/UX and Visual Designer who enjoys turning ideas into thoughtful, user-centered digital experiences. I love solving design problems through research, wireframing, prototyping, and creating intuitive interfaces that are both functional and visually engaging. I also enjoy building design systems, exploring AI tools to enhance my workflow, and collaborating with teams to bring ideas to life. Outside of design, you'll usually find me sketching on my tablet, exploring new design trends, or learning new tools that help me grow as a designer.
-                    </h3>
-                     <!-- <img src="./myicon.png"> -->
-                </div> 
-                </div>
+            </div>
         </div>
         <div class="page3" id="work">
  
@@ -160,45 +173,65 @@
                target="_blank"
                data-img="./public/MacBook Air (2022).png">
               <span class="proj-num">01</span>
+              <img class="proj-thumb" src="./public/MacBook Air (2022).png" alt="" loading="lazy">
               <div class="proj-info">
                 <span class="proj-name">Jobskart</span>
-                <span class="proj-sub">Recruitment Platform · UI/UX Case Study</span>
+                <span class="proj-sub">Recruitment platform — web &amp; mobile</span>
                 <span class="proj-meta">Aug 2024 – Apr 2025 · UI/UX Designer</span>
               </div>
               <span class="proj-tag">View Case Study</span>
               <div class="proj-arrow">↗</div>
             </a>
            
-            <!-- PROJECT 02 — V-MARKET -->
+            <!-- PROJECT 02 — FITRO (swap href for the Fitro Behance case study link) -->
+            <a class="project-row"
+               href="https://www.behance.net/sumaiyaparvejj"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-img="">
+              <span class="proj-num">02</span>
+              <div class="proj-thumb proj-thumb--empty" aria-hidden="true">Fitro</div>
+              <div class="proj-info">
+                <span class="proj-name">Fitro</span>
+                <span class="proj-sub">Gym management SaaS — brand &amp; product UI</span>
+                <span class="proj-meta">Freelance · Aug – Sep 2026</span>
+              </div>
+              <span class="proj-tag">View Case Study</span>
+              <div class="proj-arrow">↗</div>
+            </a>
+
+            <!-- PROJECT 03 — V-MARKET -->
             <a class="project-row"
                href="https://www.behance.net/gallery/259143269/V-Market-B2B-SaaS-Platform-Product-Design-Case-Study"
                target="_blank"
                rel="noopener noreferrer"
                data-img="./public/image/Vmarket cover.png">
 
-              <span class="proj-num">02</span>
+              <span class="proj-num">03</span>
+              <img class="proj-thumb" src="./public/image/Vmarket cover.png" alt="" loading="lazy">
 
               <div class="proj-info">
                 <span class="proj-name">V-Market</span>
-                <span class="proj-sub">B2B SaaS · Product Design Case Study</span>
-                <span class="proj-meta">2026 · Independent Project</span>
+                <span class="proj-sub">B2B inventory transfer platform</span>
+                <span class="proj-meta">Product design case study · 2026</span>
               </div>
 
               <span class="proj-tag">View Case Study</span>
               <div class="proj-arrow">↗</div>
            </a>
-            <!-- PROJECT 03 — SELECTED REDESIGNS -->
+            <!-- PROJECT 04 — SELECTED REDESIGNS -->
             <a class="project-row"
                href="https://www.behance.net/sumaiyaparvejj"
                target="_blank"
                rel="noopener noreferrer"
                data-img="./public/redesign.png">
 
-              <span class="proj-num">03</span>
+              <span class="proj-num">04</span>
+              <img class="proj-thumb" src="./public/redesign.png" alt="" loading="lazy">
 
               <div class="proj-info">
                 <span class="proj-name">Selected Redesigns</span>
-                <span class="proj-sub">UI Exploration · Visual & Interaction Design</span>
+                <span class="proj-sub">UI explorations — visual &amp; interaction</span>
                 <span class="proj-meta">2024 – 2026 · Independent Projects</span>
               </div>
 
@@ -517,10 +550,10 @@
                     </div>
                     <div class="footerNav">
                         <ul>
-                            <li><a href="">Home</a></li>
-                            <li><a href="">About</a></li>
-                            <li><a href="">Work</a></li>
-                            <li class="contact"><a href="">Contact</a></li>
+                            <li><a href="#Home" data-scroll-target="Home">Home</a></li>
+                            <li><a href="#about" data-scroll-target="about">About</a></li>
+                            <li><a href="#work" data-scroll-target="work">Work</a></li>
+                            <li class="contact"><a href="mailto:sumaiyaprvj07@gmail.com?subject=Hello%20Sumaiya">Contact</a></li>
                         </ul>
                     </div>
                 </div>

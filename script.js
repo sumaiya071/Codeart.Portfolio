@@ -322,3 +322,17 @@ rows.forEach(row => {
   }
  
 })();
+
+/* Footer links: smooth-scroll to Home / About / Work (works with Locomotive Scroll) */
+document.querySelectorAll('.footerNav a[data-scroll-target]').forEach(function (link) {
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var target = document.getElementById(link.dataset.scrollTarget);
+    if (!target) return;
+    if (window.locoScroll) {
+      window.locoScroll.scrollTo(target);
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
