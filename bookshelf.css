@@ -1,0 +1,240 @@
+/* ============ BOOKSHELF: "My story" section (trial) ============ */
+.page-story{
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px 40px 80px;
+  background-color: rgb(17, 17, 17);
+  color: #f3f9f9;
+  overflow: hidden;
+}
+.story-glow{
+  position: absolute; right: -10%; bottom: -10%;
+  width: 620px; height: 520px;
+  background: radial-gradient(closest-side, rgba(255,119,0,.16), transparent);
+  pointer-events: none;
+}
+.story-top{
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid rgba(243,249,249,.19);
+  font-size: 14px; color: rgba(243,249,249,.62);
+}
+.story-top .story-brand{ font-family: garnett head; font-size: 18px; color: #f3f9f9; }
+.story-top .accent, .page-story .accent{ color: #ff7700; }
+.story-head{
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 24px; flex-wrap: wrap; margin: 56px 0 40px; position: relative;
+}
+.story-head h2{
+  font-family: garnett head; font-weight: 500;
+  font-size: clamp(34px, 5vw, 64px); line-height: 1.02; max-width: 720px;
+}
+.story-head p{ color: rgba(243,249,249,.6); max-width: 340px; font-size: 16px; line-height: 1.5; }
+.story-title{ display: flex; flex-direction: column; gap: 14px; }
+.story-head .story-sub{ color: rgba(243,249,249,.78); max-width: none; font-size: clamp(16px, 1.4vw, 20px); }
+
+.story-grid{
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 48px; align-items: end; position: relative;
+}
+
+/* ---- chapter panel ---- */
+.story-panel{ min-height: 460px; display: flex; flex-direction: column; justify-content: flex-end; }
+.story-panel .ch{ display: flex; flex-direction: column; gap: 16px; animation: storyIn .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes storyIn{ from{ opacity: 0; transform: translateY(12px); } }
+.story-panel .ch-k{ font-size: 14px; color: rgba(243,249,249,.55); }
+.story-panel h3{ font-family: garnett head; font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; }
+.story-panel p{ font-size: 17px; line-height: 1.55; color: rgba(243,249,249,.78); max-width: 520px; }
+.story-panel .ch-learn{ display: flex; gap: 10px; align-items: baseline; font-size: 16px; color: #f3f9f9; }
+.story-panel .ch-learn::before{ content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--dot, #ff7700); }
+.story-photo{
+  width: min(100%, 340px); aspect-ratio: 4/3; border-radius: 16px;
+  border: 2px dashed rgba(243,249,249,.28); background: rgba(243,249,249,.03);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  padding: 12px; font-size: 14px; color: rgba(243,249,249,.5); overflow: hidden;
+}
+.story-photo img{ width: 100%; height: 100%; object-fit: cover; }
+.story-go{
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: 999px;
+  border: 1.5px solid #ff7700; color: #ff7700; text-decoration: none; font-size: 15px;
+  transition: background .2s, color .2s;
+}
+.story-go:hover{ background: #ff7700; color: #111; }
+
+/* the open 2026 book */
+.story-open{ display: flex; width: 100%; max-width: 620px; aspect-ratio: 2/1.3; perspective: 1400px; }
+.story-open .cover, .story-open .page{ width: 50%; border-radius: 8px; }
+.story-open .cover{
+  background: #FAEBD7; color: #121110; padding: 7%;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transform-origin: right center; animation: storyFlipL .8s cubic-bezier(.3,.7,.2,1);
+}
+.story-open .cover .cph{ width: 42%; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #b9ad98; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #6B6157; overflow: hidden; }
+.story-open .cover h4{ font-family: garnett head; font-weight: 500; font-size: clamp(14px, 1.6vw, 21px); line-height: 1.15; }
+.story-open .cover b{ color: #C2410C; font-weight: 500; }
+.story-open .cover small{ font-size: 12px; color: #5c544b; }
+.story-open .page{
+  background: #FBF6EA; padding: 5%; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  transform-origin: left center; animation: storyFlipR .8s cubic-bezier(.3,.7,.2,1);
+}
+@keyframes storyFlipL{ from{ transform: rotateY(80deg); opacity: 0; } }
+@keyframes storyFlipR{ from{ transform: rotateY(-80deg); opacity: 0; } }
+.story-open .sl{ flex: 1; width: 100%; border: 1px solid #E2D6BF; border-radius: 6px; padding: 9%; display: flex; flex-direction: column; justify-content: center; gap: 8px; color: #1F1B16; position: relative; }
+.story-open .sl small{ position: absolute; top: 7%; left: 9%; font-size: 10px; color: #6B6157; }
+.story-open .sl h5{ font-family: garnett head; font-weight: 500; font-size: clamp(13px, 1.5vw, 18px); line-height: 1.15; }
+.story-open .sl p{ font-size: 12px; color: #4A423A; }
+.story-open .sl s{ font-size: 11px; color: #7D7266; text-decoration-color: #ff7700; }
+.story-open .sl .o{ color: #C2410C; }
+.story-open .nav{ display: flex; align-items: center; gap: 10px; font-size: 12px; color: #6B6157; }
+.story-open .nav button{ width: 36px; height: 36px; border-radius: 50%; border: 1px solid #d8ccb5; background: #fff; color: #1F1B16; font-size: 16px; cursor: pointer; }
+
+/* ---- the shelf ---- */
+.story-shelfwrap{ position: relative; padding-bottom: 18px; }
+.story-shelf{ display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 420px; padding: 44px 8px 0; }
+.story-board{ position: absolute; left: 0; right: 0; bottom: 4px; height: 14px; border-radius: 4px; background: #2b2622; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.story-book{
+  position: relative; flex: none; border: 0; cursor: pointer;
+  border-radius: 4px 4px 2px 2px; padding: 14px 0 12px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  transform-origin: bottom center;
+  transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  box-shadow: inset -6px 0 0 rgba(0,0,0,.18), inset 3px 0 0 rgba(255,255,255,.12);
+}
+.story-book .t{ writing-mode: vertical-rl; transform: rotate(180deg); font-family: garnett head; font-size: 15px; white-space: nowrap; }
+.story-book .y{ writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; opacity: .8; white-space: nowrap; }
+.story-book:hover{ transform: translateY(-12px); }
+.story-book.lean{ transform: rotate(-6deg); margin-left: 16px; }
+.story-book.lean:hover{ transform: translateY(-12px) rotate(-6deg); }
+.story-book[aria-pressed="true"]{ transform: translateY(-34px) rotate(-4deg); }
+.story-book:focus-visible, .story-go:focus-visible, .story-open .nav button:focus-visible{ outline: 3px solid #ff7700; outline-offset: 3px; }
+.story-hint{ margin-top: 14px; text-align: center; font-size: 13px; color: rgba(243,249,249,.45); }
+
+/* ---- phone: intro → shelf (swipe) → chapter ---- */
+@media (max-width: 820px){
+  .page-story{ padding: 20px 20px 60px; min-height: 0; }
+  .story-top{ display: none; }
+  .story-head{ margin: 24px 0 20px; }
+  .story-grid{ grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .story-shelfwrap{ margin: 0 -20px; }
+  .story-shelf{ justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; height: 300px; padding: 44px 20px 0; scrollbar-width: none; }
+  .story-shelf::-webkit-scrollbar{ display: none; }
+  .story-book{ scroll-snap-align: center; }
+  .story-panel{ order: 2; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  .story-book, .story-panel .ch, .story-open .cover, .story-open .page{ transition: none; animation: none; }
+}
+
+/* ---- phones: chapter opens as a card sliding up over the shelf ---- */
+.story-backdrop, .story-sheet{ display: none; }
+@media (max-width: 820px){
+  .story-grid > .story-panel{ display: none; }
+  .story-backdrop{
+    display: block; position: fixed; inset: 0; z-index: 9998;
+    background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .story-backdrop.on{ opacity: 1; pointer-events: auto; }
+  .story-sheet{
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9999;
+    max-height: 86vh; max-height: 86dvh; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    flex-direction: column; justify-content: flex-start;
+    padding: 56px 20px 32px; background: #1b1a19; color: #f3f9f9;
+    border-radius: 24px 24px 0 0; border-top: 1px solid rgba(243,249,249,.12);
+    box-shadow: 0 -20px 50px rgba(0,0,0,.5);
+    transform: translateY(105%); transition: transform .45s cubic-bezier(.2,.8,.2,1);
+  }
+  .story-sheet.on{ transform: none; }
+  .story-sheet::before{ content: ""; position: absolute; top: 12px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 4px; background: rgba(243,249,249,.25); }
+  .story-close{
+    position: absolute; top: 10px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: rgba(243,249,249,.08); color: #f3f9f9; font-size: 26px; line-height: 1; cursor: pointer;
+  }
+  .story-close:focus-visible{ outline: 3px solid #ff7700; outline-offset: 2px; }
+  .story-sheet .story-photo{ width: 100%; aspect-ratio: 16 / 9; }
+  /* the 2026 book stays an open book on phones: two pages side by side */
+  .story-sheet .story-open{ max-width: none; aspect-ratio: 2 / 1.5; }
+  .story-sheet .story-open .cover{ padding: 14px 12px; }
+  .story-sheet .story-open .cover .cph{ width: 54px; font-size: 9px; }
+  .story-sheet .story-open .cover h4{ font-size: 19px; line-height: 1.15; }
+  .story-sheet .story-open .cover small{ font-size: 9px; }
+  .story-sheet .story-open .page{ padding: 10px 8px; gap: 6px; }
+  .story-sheet .story-open .sl{ padding: 12px 10px; gap: 6px; border: 0; justify-content: flex-start; }
+  .story-sheet .story-open .sl small{ position: static; font-size: 9px; margin-bottom: 4px; }
+  .story-sheet .story-open .sl h5{ font-size: 14px; line-height: 1.2; }
+  .story-sheet .story-open .sl s{ font-size: 10px; line-height: 1.3; }
+  .story-sheet .story-open .sl p{ font-size: 11px; }
+  .story-sheet .story-open .nav{ gap: 8px; font-size: 10px; }
+  .story-sheet .story-open .nav button{ width: 34px; height: 34px; }
+  html.story-sheet-open, html.story-sheet-open body{ overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce){ .story-sheet, .story-backdrop{ transition: none; } }
+
+/* the open 2026 book: spine shadow and page edges so it reads as a real book */
+.story-open{ position: relative; filter: drop-shadow(0 18px 30px rgba(0,0,0,.45)); }
+.story-open::after{ content: ""; position: absolute; left: 50%; top: 2%; bottom: 2%; width: 2px; margin-left: -1px; background: rgba(0,0,0,.18); pointer-events: none; }
+.story-open .cover{ border-radius: 10px 2px 2px 10px; background-image: linear-gradient(90deg, rgba(0,0,0,0) 82%, rgba(0,0,0,.12)); box-shadow: inset 4px 0 0 #e9d9bf, inset 7px 0 0 #f5e8d2; }
+.story-open .page{ border-radius: 2px 10px 10px 2px; background-image: linear-gradient(270deg, rgba(0,0,0,0) 82%, rgba(0,0,0,.10)); box-shadow: inset -4px 0 0 #ece3d0, inset -7px 0 0 #f7f1e4; }
+
+/* 2026 book cover: the year, big, beside the photo */
+.story-open .cover .cover-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.story-open .cover .yr{ font-family: garnett head; font-size: clamp(18px, 1.8vw, 26px); line-height: 1; color: #121110; letter-spacing: -.02em; }
+.story-open .cover .yr em{ display: block; margin-top: 6px; font-family: garnett; font-style: normal; font-size: clamp(11px, 1vw, 14px); letter-spacing: 0; color: #C2410C; }
+.story-open .cover .cover-top .cph{ flex: none; width: clamp(64px, 7vw, 100px); }
+@media (max-width: 820px){ .story-sheet .story-open .cover .yr{ font-size: 17px; } .story-sheet .story-open .cover .yr em{ font-size: 9px; margin-top: 3px; } .story-sheet .story-open .cover .cover-top .cph{ width: 54px; } }
+
+/* 2026 book: the edition line sits under the name, like a real book's imprint */
+.story-open .cover .imprint{ display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid rgba(17,17,17,.15); }
+.story-open .cover .imprint .ed{ color: #C2410C; letter-spacing: .02em; }
+
+/* the 2026 book: a soft golden glow so it's the one people open first */
+.story-book.glow{
+  box-shadow: inset -6px 0 0 rgba(0,0,0,.12), inset 3px 0 0 rgba(255,255,255,.3),
+              0 0 16px rgba(255,204,102,.45), 0 0 44px rgba(255,190,80,.22);
+  animation: storyGlow 3.2s ease-in-out infinite;
+}
+@keyframes storyGlow{
+  0%, 100%{ box-shadow: inset -6px 0 0 rgba(0,0,0,.12), inset 3px 0 0 rgba(255,255,255,.3), 0 0 14px rgba(255,204,102,.38), 0 0 36px rgba(255,190,80,.16); }
+  50%{ box-shadow: inset -6px 0 0 rgba(0,0,0,.12), inset 3px 0 0 rgba(255,255,255,.3), 0 0 22px rgba(255,204,102,.55), 0 0 60px rgba(255,190,80,.28); }
+}
+@media (prefers-reduced-motion: reduce){ .story-book.glow{ animation: none; } }
+
+.story-open .nav button:disabled{ opacity: .3; cursor: default; }
+
+/* small closing line at the foot of a page, like the line above the name on the cover */
+.story-open .sl .sl-foot{ margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(17,17,17,.15); font-size: 12px; color: #C2410C; }
+@media (max-width: 820px){ .story-sheet .story-open .sl .sl-foot{ font-size: 11px; line-height: 1.35; padding-top: 8px; } .story-sheet .story-open .sl h5:has(+ .sl-foot){ margin-bottom: 14px; } }
+.story-open .sl small{ position: static; display: block; margin-bottom: 8px; }
+
+/* phones: the 2026 book keeps one fixed size on every page (page 2 was making it grow) */
+@media (max-width: 820px){
+  .story-sheet .story-open{ aspect-ratio: auto; height: calc((100vw - 40px) * 0.8); max-height: 360px; }
+  .story-sheet .story-open .page{ min-height: 0; padding: 8px 6px; }
+  .story-sheet .story-open .sl{ min-height: 0; overflow: hidden; padding: 10px 8px; gap: 5px; }
+  .story-sheet .story-open .sl s{ font-size: 9px; }
+  .story-sheet .story-open .sl h5{ font-size: 13px; }
+  .story-sheet .story-open .sl h5:has(+ .sl-foot){ margin-bottom: 10px; }
+  .story-sheet .story-open .sl .sl-foot{ font-size: 10.5px; padding-top: 6px; }
+}
+
+.story-open .sl p + .sl-foot{ margin-top: auto; }
+@media (max-width: 820px){ .story-sheet .story-open .sl p:has(+ .sl-foot){ margin-bottom: 10px; } }
+
+/* last page: your sketch face strolls along the orange line, like the Chrome offline dino */
+.story-open .sl .sl-foot.has-walker{ position: relative; }
+.story-open .walker{ position: absolute; top: -34px; left: 0; width: 32px; height: 32px; animation: storyWalk 6s ease-in-out 1 forwards; pointer-events: none; }
+.story-open .walker img{ display: block; width: 100%; height: 100%; object-fit: contain; animation: storyBob .45s ease-in-out 13 alternate; transform-origin: 50% 90%; }
+@keyframes storyWalk{ from{ left: 0; } to{ left: calc(100% - 32px); } }
+@keyframes storyBob{ from{ transform: translateY(0) rotate(-6deg); } to{ transform: translateY(-3px) rotate(6deg); } }
+@media (max-width: 820px){
+  .story-sheet .story-open .walker{ width: 22px; height: 22px; top: -24px; }
+  @keyframes storyWalk{ from{ left: 0; } to{ left: calc(100% - 22px); } }
+}
+@media (prefers-reduced-motion: reduce){ .story-open .walker, .story-open .walker img{ animation: none; } .story-open .walker{ left: auto; right: 0; } }
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* 2026 book cover photo */
+.story-open .cover .cph.has-img{border:3px solid #fff;padding:0;overflow:hidden;box-shadow:0 6px 18px rgba(60,30,10,.18)}
+.story-open .cover .cph.has-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+/* bigger cover photo circle */
+.story-open .cover .cover-top .cph.has-img{width:clamp(120px,13vw,180px)!important}
+@media (max-width:820px){.story-sheet .story-open .cover .cph.has-img,.story-open .cover .cover-top .cph.has-img{width:96px!important}}

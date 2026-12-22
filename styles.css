@@ -1989,3 +1989,181 @@ html {
   background-position: 50% 38%;
   background-repeat: no-repeat;
 }
+
+/* ===== About: line art + draggable orange lens =====
+   Line art on top, real photo underneath. The orange circle starts in the
+   corner ("drag me around"). Drag it over the picture (mouse or finger) and
+   it becomes a window onto the photo. After a few seconds of exploring the
+   whole photo opens, the circle flies back to its corner and says
+   "hi, I'm Sumaiya!". Only switches on once the line art loads, so the
+   plain photo stays as a fallback. */
+.sticker-photo { overflow: hidden; }
+.reveal-line, .reveal-photo { display: none; }
+.sticker-photo.has-reveal { background-image: none; background-color: #e8e2c8; }
+.has-reveal .reveal-line {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 30%; pointer-events: none; user-select: none; -webkit-user-drag: none;
+}
+.has-reveal .reveal-photo {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background: url("./public/image/about-photo.png") 50% 30% / cover no-repeat;
+  --x: 50%; --y: 40%; --r: 0px;
+  clip-path: circle(var(--r) at var(--x) var(--y));
+}
+.has-reveal.is-open .reveal-photo { transition: clip-path 1s cubic-bezier(.65,0,.35,1); }
+
+/* the orange circle = the lens */
+.about-stickers.reveal-on .sticker-hi {
+  z-index: 3; cursor: grab; touch-action: none; user-select: none;
+  transition: transform .45s cubic-bezier(.3,1.5,.5,1), background .2s, box-shadow .2s;
+}
+.sticker-hi .hi-drag { display: none; }   /* without the line art it's just the usual "hi" sticker */
+.about-stickers.reveal-on:not(.found) .sticker-hi .hi-drag { display: inline; }
+.about-stickers.reveal-on:not(.found) .sticker-hi .hi-found { display: none; }
+/* while dragging: orange fill drops away so the photo shows through */
+.about-stickers.dragging .sticker-hi {
+  cursor: grabbing; background: transparent; color: transparent;
+  box-shadow: 0 0 0 3px #ff7700, 0 0 0 9px rgba(255, 119, 0, 0.18), 0 14px 30px rgba(0,0,0,.35);
+  transition: background .2s, box-shadow .2s;   /* no transform easing: follow the finger exactly */
+}
+.about-stickers.found .sticker-hi { animation: hiPop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hiPop { 0% { scale: .6; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal.is-open .reveal-photo, .about-stickers.reveal-on .sticker-hi { transition: none; }
+  .about-stickers.found .sticker-hi { animation: none; }
+}
+
+/* ===== Footer: glass code⍺rt wordmark, flush with the bottom of the page =====
+   Soft orange/cream blobs drift behind; the letters carry the same colours,
+   brighter, so they read like frosted glass. */
+.page5 { padding-bottom: 0; display: flex; flex-direction: column; }
+.page5-top { flex: 1; display: flex; flex-direction: column; }
+.page5-top .glass-mark { margin-top: auto; }  /* sits on the very bottom edge, even when the section is taller than its content */
+.footerBottom { padding-bottom: 20px; }
+.glass-mark {
+  position: relative; overflow: hidden;
+  height: clamp(130px, 19vw, 300px);
+  display: flex; align-items: flex-end; justify-content: center;
+  isolation: isolate; margin: 0;
+}
+.glass-blobs { position: absolute; inset: -10% -5% -40%; z-index: -1; filter: blur(48px); opacity: 0.7; }
+.glass-blobs i { position: absolute; border-radius: 50%; animation: glassDrift 14s ease-in-out infinite alternate; }
+.glass-blobs i:nth-child(1) { left: 2%;  top: 40%; width: 30vw; height: 18vw; background: #ff6b33; }
+.glass-blobs i:nth-child(2) { left: 34%; top: 50%; width: 26vw; height: 16vw; background: #FAEBD7; opacity: .5; animation-duration: 17s; animation-delay: -4s; }
+.glass-blobs i:nth-child(3) { left: 56%; top: 35%; width: 28vw; height: 18vw; background: #ff8b48; animation-duration: 12s; animation-delay: -8s; }
+.glass-blobs i:nth-child(4) { left: 80%; top: 55%; width: 20vw; height: 14vw; background: #D35400; animation-duration: 19s; animation-delay: -2s; }
+@keyframes glassDrift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(6vw, -2vw) scale(1.15); }
+  100% { transform: translate(-5vw, 2vw) scale(0.9); }
+}
+.glass-word {
+  font-family: garnett head;
+  font-size: 23vw; line-height: 1; letter-spacing: -0.045em;
+  white-space: nowrap; padding: .08em .12em 0; margin-bottom: -0.2em;
+  color: transparent;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 45%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.22) 100%),
+    radial-gradient(40% 70% at 20% 55%, #ff9a5c, transparent 70%),
+    radial-gradient(35% 60% at 70% 45%, #ffd1a8, transparent 70%),
+    rgba(250, 235, 215, 0.16);
+  background-size: 100% 100%, 200% 100%, 200% 100%, 100% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-stroke: 1px rgba(250, 235, 215, 0.35);
+  filter: drop-shadow(0 -1px 0 rgba(255,255,255,.25)) drop-shadow(0 18px 28px rgba(0,0,0,.55));
+  animation: glassShine 10s ease-in-out infinite alternate;
+}
+.glass-word .glass-alpha { font-family: garnett head; }
+@keyframes glassShine {
+  0%   { background-position: 0 0, 0% 0, 100% 0, 0 0; }
+  100% { background-position: 0 0, 100% 0, 0% 0, 0 0; }
+}
+.glass-spark { position: absolute; color: #FAEBD7; font-size: clamp(12px, 1.6vw, 22px); opacity: 0; animation: twinkle 4s ease-in-out infinite; pointer-events: none; }
+.glass-spark.s1 { left: 9%;  top: 14%; animation-delay: 0s; }
+.glass-spark.s2 { left: 37%; top: 60%; animation-delay: 1.2s; }
+.glass-spark.s3 { left: 63%; top: 10%; animation-delay: 2.1s; }
+.glass-spark.s4 { left: 90%; top: 50%; animation-delay: 3s; }
+@keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.6) rotate(0); } 50% { opacity: .85; transform: scale(1) rotate(45deg); } }
+@media (max-width: 768px) {
+  .glass-blobs { filter: blur(30px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-blobs i, .glass-word, .glass-spark { animation: none; }
+  .glass-spark { opacity: .6; }
+}
+
+/* About sticker: "petroleum engineer" crossed out, then "designer" */
+.sticker-pill .pill-was { opacity: .55; text-decoration-color: #ff7700; text-decoration-thickness: 2px; margin-right: 4px; }
+.sticker-hi:focus-visible { outline: 3px solid #ff7700; outline-offset: 4px; }
+
+/* phones: photo centred on the screen */
+@media (max-width: 768px) {
+  .about-stickers { align-self: center; margin-left: auto; margin-right: auto; }
+  .sticker-photo { left: calc(50% - 115px); }
+}
+
+/* Get in touch: written-out email */
+.git-note{font-family:garnett,sans-serif;color:#cfcfcf;font-size:clamp(16px,1.4vw,22px);line-height:1.5;text-align:center;margin:0 auto 28px}
+.git-note a{color:#ff7700;text-decoration:none;border-bottom:1px solid rgba(255,119,0,.4)}
+.git-note a:hover{border-bottom-color:#ff7700}
+
+/* ===== Get in touch: sunset glow + line + email that slides in on hover ===== */
+.page5{overflow:hidden}
+.page5-top{position:relative;z-index:1}
+.git-glow{position:absolute;left:50%;bottom:-30vh;width:130vw;height:80vh;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,150,60,.85),rgba(255,119,0,.55) 35%,rgba(160,60,10,.25) 65%,transparent 100%);
+  filter:blur(30px);pointer-events:none;z-index:0;animation:gitRise 8s ease-in-out infinite alternate}
+@keyframes gitRise{from{transform:translateX(-50%) translateY(4vh);opacity:.85}to{transform:translateX(-50%) translateY(0);opacity:1}}
+.git-lead{font-family:garnett,sans-serif;color:#f3f9f9;font-size:clamp(24px,3vw,46px);line-height:1.15;margin:3vh 0 0 1.2vw;max-width:16ch}
+.git-lead em{font-style:normal;color:#ff7700}
+.git-mail{display:inline-flex;align-items:flex-start;height:30px;overflow:hidden;margin:18px 0 0 1.2vw;text-decoration:none;font-family:garnett,sans-serif;font-size:clamp(16px,1.6vw,22px);color:#cfcfcf;align-self:flex-start}
+.git-roll{display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.git-roll span{height:30px;line-height:30px;white-space:nowrap}
+.git-roll span:last-child{color:#ff7700}
+.page5:has(.git-hot:hover) .git-roll{transform:translateY(-30px)}
+@media (max-width:768px){.git-lead,.git-mail{margin-left:auto;margin-right:auto;text-align:center}.git-mail{align-self:center}}
+@media (prefers-reduced-motion:reduce){.git-glow{animation:none}}
+.page5 .footer,.page5 .footerBottom{background:transparent!important}
+/* "Say hello" in the footer menu rolls into the email on hover */
+.git-say{display:inline-flex;align-items:flex-start;height:1.25em;overflow:hidden;vertical-align:bottom}
+.git-say .git-roll span{height:1.25em;line-height:1.25em}
+.page5:has(.git-hot:hover) .git-say .git-roll{transform:translateY(-1.25em)}
+.footerNav ul{align-items:center}
+.footerNav ul li{display:flex;align-items:center}
+.footerNav ul li a{line-height:1.25em}
+.footerNav li.contact::after{display:none}
+/* keep the menu centred: the link is only as wide as "Say hello", the email rolls in centred over it */
+.git-say{overflow:visible;clip-path:inset(0 -400px);position:relative}
+.git-say .git-roll{position:relative}
+.git-say .git-roll span:last-child{position:absolute;top:100%;left:50%;transform:translateX(-50%)}
+.git-say .git-roll span:last-child{left:0;transform:none}
+
+/* Phone only: avatar + Open to work card above "Get in touch." */
+.git-intro{display:none}
+@media (max-width:899px){
+ .git-intro{display:flex;flex-direction:column;align-items:center;gap:18px;margin:10px 20px 34px;position:relative;z-index:1}
+ .git-face{position:relative;width:170px;height:170px;border-radius:50%;padding:14px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25)}
+ .git-face img{width:100%;height:100%;border-radius:50%;display:block}
+ .git-face span{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#141414;color:#fafafa;font-family:garnett,sans-serif;font-size:14px;padding:7px 14px;border-radius:20px;white-space:nowrap;border:1px solid rgba(255,255,255,.15)}
+ .git-otw{width:100%;max-width:360px;display:grid;grid-template-columns:1fr auto;align-items:center;background:#ff7700;border-radius:28px;padding:18px 18px 18px 24px;text-decoration:none;color:#fff;font-family:garnett,sans-serif;box-shadow:0 14px 34px rgba(255,119,0,.25)}
+ .git-otw .lbl{grid-column:1;display:flex;align-items:center;gap:8px;font-size:15px;opacity:.95}
+ .git-otw .lbl i{width:9px;height:9px;border-radius:50%;background:#b8ff8f}
+ .git-otw b{grid-column:1;font-size:26px;font-weight:500;margin-top:2px}
+ .git-otw .go{grid-column:2;grid-row:1/3;width:54px;height:54px;border-radius:50%;background:#141414;display:grid;place-items:center;font-size:20px;transition:rotate .35s}
+ .git-otw:active .go{rotate:45deg}
+}
+
+/* Phone: Open to work pill under the avatar; footer menu in one row */
+.git-pill{display:none}
+@media (max-width:899px){
+ .git-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(184,255,143,.12);border:1px solid rgba(184,255,143,.45);color:#e9ffd9;font-family:garnett,sans-serif;font-size:15px;padding:8px 16px;border-radius:999px;margin-top:6px}
+ .git-pill i{width:9px;height:9px;border-radius:50%;background:#b8ff8f;box-shadow:0 0 0 0 rgba(184,255,143,.6);animation:gitPulse 2s ease-out infinite}
+ @keyframes gitPulse{to{box-shadow:0 0 0 8px rgba(184,255,143,0)}}
+ .git-intro{gap:14px;margin-bottom:28px}
+ .footerNav ul{flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 0}
+ .footerNav ul li{display:flex}
+ .footerNav ul li a{margin:10px 14px!important;font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){.git-pill i{animation:none}}
+@media (max-width:899px){.footerNav ul li{width:auto!important;margin:0!important}}
+@media (max-width:899px){.footerNav ul li a{margin:10px 10px!important;font-size:17px!important}.footerNav ul{flex-wrap:nowrap!important}}
