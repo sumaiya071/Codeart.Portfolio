@@ -81,19 +81,25 @@
   document.body.appendChild(sheet);
   var sheetBody = sheet.querySelector('.story-sheet-body');
   var lastBook = null;
+  var lockY = 0;
   function openSheet() {
     backdrop.classList.add('on');
     sheet.classList.add('on');
     sheet.scrollTop = 0;
+    // lock the page where it is (iPhone Safari jumps to the top with overflow:hidden alone)
+    lockY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.top = -lockY + 'px';
     document.documentElement.classList.add('story-sheet-open');
-    setTimeout(function () { sheet.querySelector('.story-close').focus(); }, 50);
+    setTimeout(function () { sheet.querySelector('.story-close').focus({ preventScroll: true }); }, 50);
   }
   function closeSheet() {
     if (!sheet.classList.contains('on')) return;
     backdrop.classList.remove('on');
     sheet.classList.remove('on');
     document.documentElement.classList.remove('story-sheet-open');
-    if (lastBook) lastBook.focus();
+    document.body.style.top = '';
+    window.scrollTo(0, lockY);
+    if (lastBook) lastBook.focus({ preventScroll: true });
   }
   backdrop.addEventListener('click', closeSheet);
   sheet.querySelector('.story-close').addEventListener('click', closeSheet);
@@ -155,7 +161,7 @@
       });
     }
     if (onPhone && fromTap) openSheet();
-    refreshScroll();
+    else refreshScroll();
   }
 
   shelf.addEventListener('click', function (e) {

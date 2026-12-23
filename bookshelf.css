@@ -167,6 +167,7 @@
   .story-sheet .story-open .nav{ gap: 8px; font-size: 10px; }
   .story-sheet .story-open .nav button{ width: 34px; height: 34px; }
   html.story-sheet-open, html.story-sheet-open body{ overflow: hidden; }
+  html.story-sheet-open body{ position: fixed; left: 0; right: 0; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce){ .story-sheet, .story-backdrop{ transition: none; } }
 

@@ -1420,7 +1420,7 @@ html {
   .cs-terminal  { width: 160px; }
   .cs-wireframe { display: none; }
 }
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   .cs-hero-name { font-size: 44px; }
   .cs-float     { display: none; }
   .cs-bento     { padding: 20px 16px; gap: 10px; }
@@ -1539,12 +1539,12 @@ html {
     .pill-icon { width: 30px; height: 30px; }
   }
    
-  @media screen and (max-width: 390px) {
+  @media screen and (max-width: 480px) {
     .menu-trigger { padding: 8px 14px; font-size: 12px; }
     .pill-dropdown { width: 210px; right: -8px; }
     .pill { padding: 10px 14px; }
   }
-@media screen and (max-width:390px){
+@media screen and (max-width: 480px){
     .cursor{
         z-index: 0;
     }
@@ -1574,7 +1574,7 @@ html {
     .page3-heading { margin-bottom: 36px; }
   }
    
-  @media screen and (max-width: 390px) {
+  @media screen and (max-width: 480px) {
     .page3 { padding: 40px 20px 60px; }
    
     .project-row {
@@ -1785,7 +1785,7 @@ html {
 }
 
 /* small phones: the hero (.page1) is hidden here, so show name + resume in About */
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   /* no hero above on small phones, so start in cream */
   .page2 { padding-top: 24px; background: linear-gradient(180deg, var(--cream) 0px, var(--cream) calc(100% - 180px), #9a9187 calc(100% - 90px), #3a3530 calc(100% - 35px), rgb(17, 17, 17) 100%); }
   .about-mobile-bar {
@@ -1865,7 +1865,7 @@ html {
   }
   .proj-sub { font-size: 14px; }
 }
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   .page2 { padding-top: 24px; background: rgb(17, 17, 17); }
   .project-row { grid-template-columns: 64px 1fr auto; gap: 12px; }
   .proj-thumb { width: 64px; height: 48px; }
@@ -1927,7 +1927,7 @@ html {
 /* small phones: top bar = code⍺rt pill on the left, Resume on the right
    (name is already in the sticker + intro, so it isn't repeated here) */
 .about-mobile-brand { display: none; }
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   .about-mobile-name { display: none; }
   .about-mobile-bar { gap: 8px; }
   .about-mobile-brand {
@@ -1947,7 +1947,7 @@ html {
 }
 
 /* small phones: orange glow bleeding in from the top-left, behind the code⍺rt pill */
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   .page2::before {
     content: "";
     position: absolute;
@@ -1964,7 +1964,7 @@ html {
 }
 
 /* small phones: grainy texture over the top-left glow (Sundown-style), so it isn't a flat orange */
-@media screen and (max-width: 390px) {
+@media screen and (max-width: 480px) {
   .page2::after {
     content: "";
     position: absolute;
