@@ -102,6 +102,29 @@
     if (lastBook) lastBook.focus({ preventScroll: true });
   }
   backdrop.addEventListener('click', closeSheet);
+  // swipe the chapter down to close it, like a native iPhone sheet (the handle bar on top)
+  var dragY = null, dragDy = 0;
+  sheet.addEventListener('touchstart', function (e) {
+    if (sheet.scrollTop > 0 || e.touches.length !== 1) { dragY = null; return; }
+    dragY = e.touches[0].clientY; dragDy = 0;
+  }, { passive: true });
+  sheet.addEventListener('touchmove', function (e) {
+    if (dragY === null) return;
+    dragDy = e.touches[0].clientY - dragY;
+    if (dragDy <= 0) { sheet.style.transition = ''; sheet.style.transform = ''; return; }
+    if (e.cancelable) e.preventDefault();
+    sheet.style.transition = 'none';
+    sheet.style.transform = 'translateY(' + dragDy + 'px)';
+    backdrop.style.opacity = String(Math.max(0, 1 - dragDy / 400));
+  }, { passive: false });
+  sheet.addEventListener('touchend', function () {
+    if (dragY === null) return;
+    sheet.style.transition = ''; backdrop.style.opacity = '';
+    var far = dragDy > 90;
+    dragY = null; dragDy = 0;
+    sheet.style.transform = '';
+    if (far) closeSheet();
+  });
   sheet.querySelector('.story-close').addEventListener('click', closeSheet);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
   // Set to false to show the dashed 'add photo' boxes again while you collect photos
