@@ -529,7 +529,7 @@
  .ws .ws-row>.t.ws-out,.ws .ws-row>.memo,.ws .ws-row>.talk{display:none!important}
  /* 2-column grids: AI tools (Lovable hidden) and the tools dock */
  .ws .aig{grid-template-columns:repeat(2,1fr)!important;gap:14px 10px!important;margin-top:18px!important}
- .ws .aig div:has(img[alt="Lovable"]){display:none}
+ .ws .aig div:has(img[alt="Lovable"]),.ws .aig div:has(img[alt="Figma Make"]){display:none}
  .ws .aig span{width:52px!important;height:52px!important}
  .ws .aig img{width:28px!important;height:28px!important}
  .ws .aig em{font-size:13px!important}
